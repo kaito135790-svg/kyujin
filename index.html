@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>求人進捗</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="求人進捗">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#c8383a">
+<style>
+html,body{margin:0;height:100%;background:#141518;font-family:sans-serif}
+iframe{border:0;display:block;width:100%;height:100%}
+.msg{padding:24px;line-height:1.7;color:#eee}
+</style>
+</head>
+<body>
+<script>
+/* ↓↓↓ ここの " " の中に、Apps Script のウェブアプリのURLを貼り付けてください ↓↓↓ */
+const APP_URL = "https://script.google.com/macros/s/AKfycbyoMhZ3MqQG72fiksbuELVezcJg92Uhh9qhq8CZ6RUUplVDzxIQ4nrfxVyA_yMZuUm_/exec";
+/* ↑↑↑ ここだけ書き換えます ↑↑↑ */
+
+if (APP_URL.indexOf("https://script.google.com/") === 0) {
+  const f = document.createElement("iframe");
+  f.src = APP_URL;
+  f.title = "求人進捗";
+  f.allow = "clipboard-write";
+  document.body.appendChild(f);
+} else {
+  document.body.innerHTML = '<p class="msg">求人進捗アプリのURLがまだ設定されていません。<br>index.html の APP_URL に、Apps Script のウェブアプリのURL（https://script.google.com/ で始まるもの）を貼り付けてください。</p>';
+}
+</script>
+</body>
+</html>
